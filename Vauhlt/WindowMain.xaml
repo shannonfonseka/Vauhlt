@@ -1,0 +1,165 @@
+﻿<Window x:Name="frmMainWindow" x:Class="WindowMain"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:Fluent="urn:fluent-ribbon"
+                     Title="Vauhlt" 
+                     Width="800" 
+                     Height="600" WindowStartupLocation="CenterScreen" Icon="VauhltLogo.ico" MinWidth="800" MinHeight="600">
+    <Window.Effect>
+        <BlurEffect x:Name="effectBlur" Radius="0"/>
+    </Window.Effect>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Fluent:Ribbon x:Name="ribbonHeader" Grid.Row="0" CanCustomizeQuickAccessToolBarItems="False" CanQuickAccessLocationChanging="False" IsQuickAccessToolBarVisible="False" IsQuickAccessToolBarMenuDropDownVisible="False" Margin="0" CanMinimize="False">
+            <!--Backstage-->
+
+            <!--Tabs-->
+
+            <!--Tabs-->
+            <Fluent:RibbonTabItem Header="Home" HeaderPadding="15,5" IsOpen="False" Padding="0" ActiveTabBackground="White" Margin="5,0" KeyTip="H">
+                <Fluent:RibbonGroupBox Header="Lock/Unlock Vauhlt">
+                    <Fluent:Button x:Name="btnLockUnlock" Header="Click to Unlock" Padding="10,0" LargeIcon="lock.png" KeyTip="O" Width="75">
+                        <Fluent:Button.ToolTip>
+                            <ToolTip>
+                                <StackPanel Width="200">
+                                    <TextBlock Text="Before changes are made you have to unlock your Vauhlt. For security reasons the Vauhlt will be locked after 5 minutes from unlock, extend time if necessary." FontSize="12" TextWrapping="WrapWithOverflow"/>
+                                    <TextBlock Text="Press F1 for Help" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </ToolTip>
+                        </Fluent:Button.ToolTip>
+                    </Fluent:Button>
+                    <Fluent:Button x:Name="btnExtendTime" Header="Extend time (+5 mins.)" Padding="10,0" LargeIcon="clock.png" IsEnabled="False" KeyTip="X">
+                        <Fluent:Button.ToolTip>
+                            <ToolTip>
+                                <StackPanel Width="200">
+                                    <TextBlock Text="If time is running out, click here to extend the time by 5 minutes." FontSize="12" TextWrapping="WrapWithOverflow"/>
+                                    <TextBlock Text="Press F1 for Help" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </ToolTip>
+                        </Fluent:Button.ToolTip>
+                    </Fluent:Button>
+                </Fluent:RibbonGroupBox>
+            </Fluent:RibbonTabItem>
+            <!--Tabs-->
+            <Fluent:RibbonTabItem Header="Files" HeaderPadding="15,5" IsOpen="False" Padding="0" ActiveTabBackground="White" KeyTip="M" Margin="0,0,5,0">
+                <Fluent:RibbonGroupBox Header="Manage files">
+                    <Fluent:Button x:Name="btnAddFiles" Header="Add files"
+                        LargeIcon="files.png" Padding="10,0" ToolTip="Add files to your Vauhlt folder" IsEnabled="False" KeyTip="A" />
+                    <Fluent:Button x:Name="btnView" Header="View file" Padding="10,0" LargeIcon="view.png" ToolTip="View selected file with an associated program" IsEnabled="False" KeyTip="V"/>
+                    <Fluent:Button x:Name="btnDeleteFile" Header="Delete file"
+                        LargeIcon="delete.png" Padding="10,0" ToolTip="Delete file from the Vauhlt folder" IsEnabled="False" KeyTip="D" />
+                    <Fluent:Button x:Name="btnSearchFile" Header="Find files"
+                        LargeIcon="search.png" Padding="10,0" ToolTip="Search for files in your Vauhlt folder" IsEnabled="False" KeyTip="S" />
+                    <Fluent:Button x:Name="btnExtractFile" Header="Extract file to..."
+                        LargeIcon="extract.png" Padding="10,0" ToolTip="Extract selected file from the Vauhlt to a destination folder" IsEnabled="False" KeyTip="X" />
+                </Fluent:RibbonGroupBox>
+            </Fluent:RibbonTabItem>
+            <Fluent:RibbonTabItem Header="Manage" HeaderPadding="15,5" IsOpen="False" Padding="0" ActiveTabBackground="White" KeyTip="E" Margin="0,0,5,0">
+                <Fluent:RibbonGroupBox Header="General">
+                    <Fluent:Button x:Name="btnChangeName" Header="Change Vauhlt Name"
+                        LargeIcon="editname.png" Padding="10,0" ToolTip="Change the name of your Vauhlt" IsEnabled="False" KeyTip="CN" />
+                    <Fluent:Button x:Name="btnInfo" Header="Info"
+                        LargeIcon="info.png" Padding="10,0" ToolTip="See some detailed information about your Vauhlt" IsEnabled="False" KeyTip="I" />
+                </Fluent:RibbonGroupBox>
+                <Fluent:RibbonGroupBox Header="Backup">
+                    <Fluent:Button x:Name="btnBackup" Header="Backup my Vauhlt"
+                        LargeIcon="backup.png" Padding="10,0" IsEnabled="False" KeyTip="U">
+                        <Fluent:Button.ToolTip>
+                            <ToolTip>
+                                <StackPanel Width="200">
+                                    <TextBlock Text="(Recommended) To prevent loss of data, back-up your Vauhlt folder regularly to a external storage or another disk drive." FontSize="12" TextWrapping="WrapWithOverflow"/>
+                                    <TextBlock Text="Press F1 for Help" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </ToolTip>
+                        </Fluent:Button.ToolTip>
+                    </Fluent:Button>
+                </Fluent:RibbonGroupBox>
+                <Fluent:RibbonGroupBox Header="Security">
+                    <Fluent:Button x:Name="btnChangePassword" Header="Change Password"
+                        LargeIcon="editpassword.png" Padding="10,0" ToolTip="Change your Vauhlt password" IsEnabled="False" KeyTip="CP" />
+                    <Fluent:Button x:Name="btnViewPassKey" Header="View pass-key"
+                        LargeIcon="key.png" Padding="10,0" IsEnabled="False" KeyTip="VK">
+                        <Fluent:Button.ToolTip>
+                            <ToolTip>
+                                <StackPanel Width="200">
+                                    <TextBlock Text="Your pass-key is a permenant recovery key, used when you have forgotton your Vauhlt password or when you are importing an existing Vauhlt to your device or on to another device. Click here to see your pass-key." FontSize="12" TextWrapping="WrapWithOverflow"/>
+                                    <TextBlock Text="Press F1 for Help" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </ToolTip>
+                        </Fluent:Button.ToolTip>
+                    </Fluent:Button>
+                    <Fluent:Button x:Name="btnClearCache" Header="Clear caches"
+                        LargeIcon="broom.png" Padding="10,0" IsEnabled="False" KeyTip="CC">
+                        <Fluent:Button.ToolTip>
+                            <ToolTip>
+                                <StackPanel Width="200">
+                                    <TextBlock Text="When you view a file, a cached copy of the file is made. You can clear caches now, Vauhlt clears cache files on exit. Do not clear cache while a file is in use" FontSize="12" TextWrapping="WrapWithOverflow"/>
+                                    <TextBlock Text="Press F1 for Help" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </ToolTip>
+                        </Fluent:Button.ToolTip>
+                    </Fluent:Button>
+                </Fluent:RibbonGroupBox>
+                <Fluent:RibbonGroupBox Header="Danger Zone">
+                    <Fluent:Button x:Name="btnDeleteVault" Header="Delete Vauhlt"
+                        LargeIcon="trash.png" Padding="10,0" Content="" IsEnabled="False" KeyTip="DV">
+                        <Fluent:Button.ToolTip>
+                            <ToolTip>
+                                <StackPanel Width="200">
+                                    <TextBlock Text="This will permenantly delete your Vauhlt file. If you have a previously backed up Vauhlt file, you can import after deleting this." FontSize="12" TextWrapping="WrapWithOverflow"/>
+                                    <TextBlock Text="Press F1 for Help" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </ToolTip>
+                        </Fluent:Button.ToolTip>
+                    </Fluent:Button>
+                </Fluent:RibbonGroupBox>
+            </Fluent:RibbonTabItem>
+            <Fluent:RibbonTabItem Header="Help" HeaderPadding="15,5" IsOpen="False" Padding="0" ActiveTabBackground="White" KeyTip="E">
+                <Fluent:RibbonGroupBox Header="About software">
+                    <Fluent:Button Header="Check for updates"
+                        LargeIcon="refresh.png" Padding="10,0" ToolTip="Check for new software updates (Recommended)" />
+                    <Fluent:Button Header="Visit website"
+                        LargeIcon="globe.png" Padding="10,0" ToolTip="Visit webpage" />
+                    <Fluent:Button Header="Help"
+                        LargeIcon="help.png" Padding="10,0" ToolTip="Get help for use with our software" />
+                    <Fluent:Button Header="About"
+                        LargeIcon="info.png" Padding="10,0" ToolTip="About this application and information about other third-party libraries used" />
+                </Fluent:RibbonGroupBox>
+            </Fluent:RibbonTabItem>
+        </Fluent:Ribbon>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <ListView x:Name="lstviewFilesList" Margin="0,0,0,22" Foreground="Black" BorderBrush="{x:Null}" Background="{x:Null}" Visibility="Collapsed" SelectionMode="Single">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Filename" Width="457" DisplayMemberBinding="{Binding Filename}"/>
+                        <GridViewColumn Header="Date Modified" Width="200" DisplayMemberBinding="{Binding Datemodif}"/>
+                        <GridViewColumn Header="Size" Width="100" DisplayMemberBinding="{Binding Size}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+            <ListBox x:Name="lstbxFilesList" HorizontalAlignment="Left" Height="169" Margin="85,10,0,0" VerticalAlignment="Top" Width="375" Visibility="Collapsed"/>
+            <StackPanel x:Name="stackpanelInfo" HorizontalAlignment="Center" Margin="0" VerticalAlignment="Center">
+                <Image Height="100" Source="lock-key-100.png" Margin="0,0,0,30"/>
+                <TextBlock Margin="0" FontSize="18" HorizontalAlignment="Left" VerticalAlignment="Top" TextAlignment="Center"><Run Text="This Vauhlt is locked. To unlock your Vauhlt, press the &quot;Click to Unlock&quot; button "/><LineBreak/><Run Text="at the top left side of this window."/></TextBlock>
+            </StackPanel>
+            <Image HorizontalAlignment="Right" Margin="0,-121,0,0" VerticalAlignment="Top" Source="VauhltLogo2.png" StretchDirection="DownOnly" Height="25" Width="112"/>
+        </Grid>
+        <StatusBar VerticalAlignment="Bottom" Grid.Row="1">
+            <Label x:Name="lblLockUnlockStatus" Content="Locked" BorderBrush="#FFB6B6B6" BorderThickness="0,0,1,0" Padding="5,0,10,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Label x:Name="lblName" Content="-" BorderBrush="#FFB6B6B6" BorderThickness="0,0,1,0" Padding="5,0,10,0" Visibility="Collapsed"/>
+            <Label x:Name="lblTimeRemaining" Content="-" BorderBrush="#FFB6B6B6" BorderThickness="0,0,1,0" Padding="5,0,10,0" Visibility="Collapsed"/>
+            <Label x:Name="lblOtherInfo" Content="-" BorderBrush="#FFB6B6B6" BorderThickness="0,0,1,0" Padding="5,0,10,0" Visibility="Collapsed"/>
+        </StatusBar>
+    </Grid>
+</Window>

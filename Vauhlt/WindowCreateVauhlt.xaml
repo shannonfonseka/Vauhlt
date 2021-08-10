@@ -1,0 +1,49 @@
+﻿<Window x:Class="MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Vauhlt"
+        mc:Ignorable="d"
+        Title="Set up/import a Vauhlt folder" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" HorizontalAlignment="Left" VerticalAlignment="Top" Width="633" Height="526" Loaded="Window_Loaded" Icon="VauhltLogo.ico" Closing="Window_Closing">
+    <TabControl Margin="0">
+        <TabItem Header="Create a new Vauhlt">
+            <StackPanel Margin="0">
+                <Image HorizontalAlignment="Left" Height="45" Margin="10,5,0,0" Width="517" Source="VauhltLogo.png" StretchDirection="DownOnly"/>
+                <TextBlock TextWrapping="Wrap" Margin="10" VerticalAlignment="Top"><Run Text="A place to store your most important and sensitive files. This setup will help your create a secure vauhlt"/><Run Text=". If you hav"/><Run Text="e a Vauhlt Backup file, you can import them in the next page."/></TextBlock>
+                <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Name" VerticalAlignment="Top" Margin="10,0,10,5"/>
+                <TextBox x:Name="txtbxFileName" Margin="10,0,10,10" TextWrapping="Wrap" VerticalAlignment="Top" Text="My Personal Vauhlt" Height="20" SelectionBrush="#FF474747"/>
+                <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Password; Remember your password" VerticalAlignment="Top" Margin="10,0,10,5"/>
+                <PasswordBox x:Name="passboxMasked" Margin="10,0,10,5" Height="20" SelectionBrush="#FF474747"/>
+                <TextBox x:Name="txtbxUnmasked" Margin="10,0,10,5" TextWrapping="Wrap" VerticalAlignment="Top" Height="20" FontFamily="Consolas" FontSize="14" SelectionBrush="#FF474747" Visibility="Collapsed"/>
+                <CheckBox x:Name="chkbxShowPassword" Content="Show password" Margin="10,0,10,10"/>
+                <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Re type password" VerticalAlignment="Top" Margin="10,0,0,5"/>
+                <PasswordBox x:Name="passboxMaskedRepeat" Margin="10,0,10,5" Height="20" SelectionBrush="#FF474747" Background="White"/>
+                <TextBox x:Name="txtbxUnmaskedRepeat" Margin="10,0,10,5" TextWrapping="Wrap" VerticalAlignment="Top" Height="20" FontFamily="Consolas" FontSize="14" SelectionBrush="#FF474747" Visibility="Collapsed"/>
+                <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Your pass-key" VerticalAlignment="Top" Margin="10,0,0,5"/>
+                <Label x:Name="lblPasskey" Content="A7DHR743HGND85GT38GH4JG84F7" Background="#FFC8C8C8" FontFamily="Consolas" Margin="10,0" FontSize="14"/>
+                <TextBlock TextWrapping="Wrap" VerticalAlignment="Top" Margin="20,5,20,10" FontSize="11" FontWeight="Bold"><Run Text="This is your"/><Run Text=" pass-key"/><Run Text=" it"/><Run Text=" is a recovery key"/><Run Text=". "/><Run Text="Do not store this key electronically, write this pass-key down on to a piece of paper and store it securely, otherwise you will lose access to your Vau"/><Run Text="hlt"/><Run Text=" file."/></TextBlock>
+                <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Re type above pass-key (with dashes)" VerticalAlignment="Top" Margin="10,0,0,5"/>
+                <TextBox x:Name="txtbxPasskey" Margin="10,0,10,20" TextWrapping="Wrap" VerticalAlignment="Top" Height="20" FontFamily="Consolas" FontSize="14" SelectionBrush="#FF474747"/>
+                <Button Content="Create a new Vauhlt" HorizontalAlignment="Left" Margin="10,0,10,22" Width="130" Height="25" IsDefault="True" Cursor="Hand" Click="Button_Click"/>
+            </StackPanel>
+        </TabItem>
+        <TabItem Header="Import existing Vauhlt" Visibility="Hidden">
+            <StackPanel>
+                <TextBlock TextWrapping="Wrap" Text="This setup will import and use an existing Vauhlt folder, locate where the Vauhlt folder exists and enter the password and the pass key to access the folder." Margin="10" Width="408"/>
+                <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Locate :" VerticalAlignment="Top" Margin="10,0,10,5"/>
+                <Button Content="Locate an existing Vauhlt file" HorizontalAlignment="Left" Margin="10,0,0,10" Width="202" Height="20"/>
+                <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Pass-key :" VerticalAlignment="Top" Margin="10,0,10,5"/>
+                <PasswordBox Margin="10,0,10,10" Height="20"/>
+                <TextBlock TextWrapping="Wrap" Text="Rew" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,5,0,10"/>
+                <Button Content="Continue" HorizontalAlignment="Left" Margin="10,0,0,0" Width="82" Height="25"/>
+            </StackPanel>
+        </TabItem>
+        <TabItem Header="Need help?" Visibility="Hidden">
+            <StackPanel Margin="0">
+                <TextBlock TextWrapping="Wrap" Text="This is the help section" Margin="10,5,10,10" VerticalAlignment="Top"/>
+                <Button Content="Create a new Vauhlt" HorizontalAlignment="Left" Margin="10,0" Width="130" Height="25"/>
+            </StackPanel>
+        </TabItem>
+    </TabControl>
+</Window>

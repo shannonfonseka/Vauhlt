@@ -1,0 +1,28 @@
+﻿<Window x:Class="WindowAuthenticate"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Vauhlt"
+        mc:Ignorable="d" Height="295" Width="303" ResizeMode="NoResize" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" Icon="key.png" WindowStyle="ToolWindow" Background="#FF1A1A1A" Closing="Window_Closing">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="10,10,10,0">
+            <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Some actions requires authentication. Enter the password or pass-key (if required)" VerticalAlignment="Top" Margin="0,0,0,10" Width="277" Foreground="White"/>
+            <TextBlock x:Name="lblPassword" HorizontalAlignment="Left" TextWrapping="Wrap" Text="Password:" VerticalAlignment="Top" Margin="0,0,0,5" Foreground="White"/>
+            <PasswordBox x:Name="passboxUnmasked" Margin="0,0,0,5"/>
+            <CheckBox Content="Show password" Margin="0,0,0,10" Foreground="White"/>
+            <TextBlock x:Name="lblPasskey" HorizontalAlignment="Left" TextWrapping="Wrap" Text="Pass-key:" VerticalAlignment="Top" Margin="0,0,0,5" Foreground="White"/>
+            <TextBox x:Name="txtbxPassKey" Height="23" TextWrapping="Wrap" Margin="0,0,0,10" FontFamily="Consolas"/>
+            <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Reason:" VerticalAlignment="Top" Visibility="Hidden"/>
+            <Label x:Name="lblReason" Content="Label" Background="#FFAEAEAE" Margin="0,0,0,10" FontFamily="Consolas" Visibility="Hidden"/>
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="btnAuth" Content="OK" Margin="0,0,10,0" IsDefault="True" Padding="10,1" Cursor="Hand"/>
+                <Button x:Name="btnCancel" Content="Cancel" IsCancel="True" Margin="0" Padding="10,1" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand"/>
+            </StackPanel>
+        </StackPanel>
+
+    </Grid>
+</Window>

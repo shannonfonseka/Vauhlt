@@ -1,0 +1,16 @@
+﻿<Window x:Class="WindowProgress"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Vauhlt"
+        mc:Ignorable="d" Height="170" Width="304" Background="#FF1A1A1A" WindowStyle="ToolWindow" ResizeMode="NoResize" Foreground="White" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+    <Grid>
+        <StackPanel Margin="10">
+            <TextBlock x:Name="lblOperationStatus" TextWrapping="Wrap" Text="Operation: Add files" Margin="0,0,0,5"/>
+            <TextBlock x:Name="lblOperationProgress" TextWrapping="Wrap" Margin="0,0,0,5"><Run Text="Operation progress: 50%"/></TextBlock>
+            <ProgressBar x:Name="prgrssbrProgress" Height="20" Margin="0,0,0,20" Foreground="#FF595959" Value="50" Background="#FF2E2E2E"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
